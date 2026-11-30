@@ -1,0 +1,25 @@
+name: Prepare upgraded sculpture catalog
+on:
+  push:
+    branches: [sculpture-catalog-v2]
+    paths:
+      - scripts/migrate-sculpture-catalog.py
+      - .github/workflows/sculpture-catalog-migration.yml
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and validate the approved photos
+        run: python3 scripts/migrate-sculpture-catalog.py
+      - name: Check JavaScript
+        run: node --check sculptures/catalog.js
+      - name: Commit validated output to staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sculptures
+          git commit -m "Extract 220 public photographs and optimize catalog"
+          git push origin HEAD:sculpture-catalog-v2
