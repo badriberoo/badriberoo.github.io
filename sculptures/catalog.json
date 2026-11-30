@@ -1,0 +1,785 @@
+{
+  "photoCount": 220,
+  "categories": [
+    {
+      "id": "cat-1",
+      "title": "ანგელოზები",
+      "works": [
+        {
+          "id": 1,
+          "title": "ანგელოზი გაშლილი ფრთებით",
+          "page": "work-1.html",
+          "photos": [
+            "assets/work-1/1.webp",
+            "assets/work-1/2.webp",
+            "assets/work-1/3.webp",
+            "assets/work-1/4.webp"
+          ],
+          "cover": "assets/covers/1.webp"
+        },
+        {
+          "id": 2,
+          "title": "ანგელოზი გულთან შეკრული ხელებით",
+          "page": "work-2.html",
+          "photos": [
+            "assets/work-2/1.webp",
+            "assets/work-2/2.webp",
+            "assets/work-2/3.webp",
+            "assets/work-2/4.webp"
+          ],
+          "cover": "assets/covers/2.webp"
+        },
+        {
+          "id": 3,
+          "title": "მუხლმოდრეკილი ანგელოზი დახრილი თავით",
+          "page": "work-3.html",
+          "photos": [
+            "assets/work-3/1.webp",
+            "assets/work-3/2.webp",
+            "assets/work-3/3.webp",
+            "assets/work-3/4.webp"
+          ],
+          "cover": "assets/covers/3.webp"
+        },
+        {
+          "id": 4,
+          "title": "მაღალი მლოცველი ანგელოზები",
+          "page": "work-4.html",
+          "photos": [
+            "assets/work-4/1.webp",
+            "assets/work-4/2.webp",
+            "assets/work-4/3.webp",
+            "assets/work-4/4.webp",
+            "assets/work-4/5.webp",
+            "assets/work-4/6.webp",
+            "assets/work-4/7.webp",
+            "assets/work-4/8.webp"
+          ],
+          "cover": "assets/covers/4.webp"
+        },
+        {
+          "id": 5,
+          "title": "ანგელოზი ჯვრის ტოტთან",
+          "page": "work-5.html",
+          "photos": [
+            "assets/work-5/1.webp",
+            "assets/work-5/2.webp"
+          ],
+          "cover": "assets/covers/5.webp"
+        },
+        {
+          "id": 6,
+          "title": "ფრთაში ჩაძინებული ანგელოზი",
+          "page": "work-6.html",
+          "photos": [
+            "assets/work-6/1.webp",
+            "assets/work-6/2.webp",
+            "assets/work-6/3.webp",
+            "assets/work-6/4.webp",
+            "assets/work-6/5.webp",
+            "assets/work-6/6.webp",
+            "assets/work-6/7.webp",
+            "assets/work-6/8.webp",
+            "assets/work-6/9.webp",
+            "assets/work-6/10.webp"
+          ],
+          "cover": "assets/covers/6.webp"
+        },
+        {
+          "id": 7,
+          "title": "ჩაფიქრებული ქერუბიმი",
+          "page": "work-7.html",
+          "photos": [
+            "assets/work-7/1.webp",
+            "assets/work-7/2.webp",
+            "assets/work-7/3.webp",
+            "assets/work-7/4.webp",
+            "assets/work-7/5.webp",
+            "assets/work-7/6.webp",
+            "assets/work-7/7.webp",
+            "assets/work-7/8.webp"
+          ],
+          "cover": "assets/covers/7.webp"
+        },
+        {
+          "id": 8,
+          "title": "მლოცველი ანგელოზი ხვეული თმით",
+          "page": "work-8.html",
+          "photos": [
+            "assets/work-8/1.webp",
+            "assets/work-8/2.webp",
+            "assets/work-8/3.webp"
+          ],
+          "cover": "assets/covers/8.webp"
+        },
+        {
+          "id": 9,
+          "title": "ანგელოზი გაწვდილი ხელებით",
+          "page": "work-9.html",
+          "photos": [
+            "assets/work-9/1.webp",
+            "assets/work-9/2.webp",
+            "assets/work-9/3.webp",
+            "assets/work-9/4.webp"
+          ],
+          "cover": "assets/covers/9.webp"
+        },
+        {
+          "id": 10,
+          "title": "პატარა მლოცველი ანგელოზი",
+          "page": "work-10.html",
+          "photos": [
+            "assets/work-10/1.webp",
+            "assets/work-10/2.webp",
+            "assets/work-10/3.webp"
+          ],
+          "cover": "assets/covers/10.webp"
+        },
+        {
+          "id": 11,
+          "title": "ანგელოზი გულით ხელში",
+          "page": "work-11.html",
+          "photos": [
+            "assets/work-11/1.webp"
+          ],
+          "cover": "assets/covers/11.webp"
+        },
+        {
+          "id": 12,
+          "title": "ანგელოზი ფრთების წრეში",
+          "page": "work-12.html",
+          "photos": [
+            "assets/work-12/1.webp",
+            "assets/work-12/2.webp",
+            "assets/work-12/3.webp"
+          ],
+          "cover": "assets/covers/12.webp"
+        }
+      ]
+    },
+    {
+      "id": "cat-2",
+      "title": "ფიგურები და ბიუსტები",
+      "works": [
+        {
+          "id": 13,
+          "title": "ქალი დოქით",
+          "page": "work-13.html",
+          "photos": [
+            "assets/work-13/1.webp",
+            "assets/work-13/2.webp",
+            "assets/work-13/3.webp",
+            "assets/work-13/4.webp",
+            "assets/work-13/5.webp",
+            "assets/work-13/6.webp",
+            "assets/work-13/7.webp",
+            "assets/work-13/8.webp",
+            "assets/work-13/9.webp",
+            "assets/work-13/10.webp"
+          ],
+          "cover": "assets/covers/13.webp"
+        },
+        {
+          "id": 14,
+          "title": "ქალის ბიუსტი შეკრული თმით",
+          "page": "work-14.html",
+          "photos": [
+            "assets/work-14/1.webp",
+            "assets/work-14/2.webp",
+            "assets/work-14/3.webp",
+            "assets/work-14/4.webp",
+            "assets/work-14/5.webp",
+            "assets/work-14/6.webp",
+            "assets/work-14/7.webp",
+            "assets/work-14/8.webp",
+            "assets/work-14/9.webp",
+            "assets/work-14/10.webp",
+            "assets/work-14/11.webp",
+            "assets/work-14/12.webp",
+            "assets/work-14/13.webp",
+            "assets/work-14/14.webp",
+            "assets/work-14/15.webp"
+          ],
+          "cover": "assets/covers/14.webp"
+        },
+        {
+          "id": 15,
+          "title": "კლასიკური ბიუსტი მხარზე მოსასხამით",
+          "page": "work-15.html",
+          "photos": [
+            "assets/work-15/1.webp",
+            "assets/work-15/2.webp",
+            "assets/work-15/3.webp",
+            "assets/work-15/4.webp",
+            "assets/work-15/5.webp",
+            "assets/work-15/6.webp",
+            "assets/work-15/7.webp",
+            "assets/work-15/8.webp",
+            "assets/work-15/9.webp",
+            "assets/work-15/10.webp",
+            "assets/work-15/11.webp",
+            "assets/work-15/12.webp",
+            "assets/work-15/13.webp",
+            "assets/work-15/14.webp"
+          ],
+          "cover": "assets/covers/15.webp"
+        },
+        {
+          "id": 16,
+          "title": "მინიატიურული პორტრეტი",
+          "page": "work-16.html",
+          "photos": [
+            "assets/work-16/1.webp",
+            "assets/work-16/2.webp",
+            "assets/work-16/3.webp",
+            "assets/work-16/4.webp"
+          ],
+          "cover": "assets/covers/16.webp"
+        },
+        {
+          "id": 17,
+          "title": "წაგრძელებული აბსტრაქტული ფიგურა",
+          "page": "work-17.html",
+          "photos": [
+            "assets/work-17/1.webp",
+            "assets/work-17/2.webp",
+            "assets/work-17/3.webp"
+          ],
+          "cover": "assets/covers/17.webp"
+        }
+      ]
+    },
+    {
+      "id": "cat-3",
+      "title": "ცხოველები და ფრინველები",
+      "works": [
+        {
+          "id": 18,
+          "title": "ყალყზე შემდგარი ცხენები",
+          "page": "work-18.html",
+          "photos": [
+            "assets/work-18/1.webp",
+            "assets/work-18/2.webp",
+            "assets/work-18/3.webp",
+            "assets/work-18/4.webp",
+            "assets/work-18/5.webp",
+            "assets/work-18/6.webp",
+            "assets/work-18/7.webp",
+            "assets/work-18/8.webp",
+            "assets/work-18/9.webp",
+            "assets/work-18/10.webp",
+            "assets/work-18/11.webp",
+            "assets/work-18/12.webp",
+            "assets/work-18/13.webp",
+            "assets/work-18/14.webp",
+            "assets/work-18/15.webp"
+          ],
+          "cover": "assets/covers/18.webp"
+        },
+        {
+          "id": 19,
+          "title": "ლომები სფეროზე დაყრდნობილი თათით",
+          "page": "work-19.html",
+          "photos": [
+            "assets/work-19/1.webp",
+            "assets/work-19/2.webp",
+            "assets/work-19/3.webp",
+            "assets/work-19/4.webp",
+            "assets/work-19/5.webp",
+            "assets/work-19/6.webp",
+            "assets/work-19/7.webp",
+            "assets/work-19/8.webp",
+            "assets/work-19/9.webp",
+            "assets/work-19/10.webp",
+            "assets/work-19/11.webp",
+            "assets/work-19/12.webp",
+            "assets/work-19/13.webp",
+            "assets/work-19/14.webp",
+            "assets/work-19/15.webp",
+            "assets/work-19/16.webp",
+            "assets/work-19/17.webp",
+            "assets/work-19/18.webp",
+            "assets/work-19/19.webp",
+            "assets/work-19/20.webp",
+            "assets/work-19/21.webp",
+            "assets/work-19/22.webp",
+            "assets/work-19/23.webp"
+          ],
+          "cover": "assets/covers/19.webp"
+        },
+        {
+          "id": 20,
+          "title": "მტრედების წყვილი",
+          "page": "work-20.html",
+          "photos": [
+            "assets/work-20/1.webp",
+            "assets/work-20/2.webp"
+          ],
+          "cover": "assets/covers/20.webp"
+        }
+      ]
+    },
+    {
+      "id": "cat-4",
+      "title": "ჯვრები და რელიეფები",
+      "works": [
+        {
+          "id": 21,
+          "title": "ჯვარი კლდოვან საყრდენზე",
+          "page": "work-21.html",
+          "photos": [
+            "assets/work-21/1.webp",
+            "assets/work-21/2.webp",
+            "assets/work-21/3.webp"
+          ],
+          "cover": "assets/covers/21.webp"
+        },
+        {
+          "id": 22,
+          "title": "ჯვარი ორნამენტიანი კიდით",
+          "page": "work-22.html",
+          "photos": [
+            "assets/work-22/1.webp",
+            "assets/work-22/2.webp"
+          ],
+          "cover": "assets/covers/22.webp"
+        },
+        {
+          "id": 23,
+          "title": "ანგელოზი ჯვართან",
+          "page": "work-23.html",
+          "photos": [
+            "assets/work-23/1.webp",
+            "assets/work-23/2.webp",
+            "assets/work-23/3.webp"
+          ],
+          "cover": "assets/covers/23.webp"
+        },
+        {
+          "id": 24,
+          "title": "ჯვარცმა ვაზის რელიეფით",
+          "page": "work-24.html",
+          "photos": [
+            "assets/work-24/1.webp",
+            "assets/work-24/2.webp",
+            "assets/work-24/3.webp"
+          ],
+          "cover": "assets/covers/24.webp"
+        },
+        {
+          "id": 25,
+          "title": "ჯვარცმა მომრგვალებულ საყრდენზე",
+          "page": "work-25.html",
+          "photos": [
+            "assets/work-25/1.webp",
+            "assets/work-25/2.webp"
+          ],
+          "cover": "assets/covers/25.webp"
+        },
+        {
+          "id": 26,
+          "title": "ვაზის მტევნებით შემკული ჯვარი",
+          "page": "work-26.html",
+          "photos": [
+            "assets/work-26/1.webp",
+            "assets/work-26/2.webp",
+            "assets/work-26/3.webp",
+            "assets/work-26/4.webp"
+          ],
+          "cover": "assets/covers/26.webp"
+        },
+        {
+          "id": 27,
+          "title": "ჯვარცმის რელიეფი ჰორიზონტალური ხაზებით",
+          "page": "work-27.html",
+          "photos": [
+            "assets/work-27/1.webp",
+            "assets/work-27/2.webp",
+            "assets/work-27/3.webp",
+            "assets/work-27/4.webp"
+          ],
+          "cover": "assets/covers/27.webp"
+        },
+        {
+          "id": 28,
+          "title": "ჯვარცმა გეომეტრიულ საყრდენზე",
+          "page": "work-28.html",
+          "photos": [
+            "assets/work-28/1.webp",
+            "assets/work-28/2.webp"
+          ],
+          "cover": "assets/covers/28.webp"
+        },
+        {
+          "id": 29,
+          "title": "ჯვარცმა გლუვი მკლავებით",
+          "page": "work-29.html",
+          "photos": [
+            "assets/work-29/1.webp",
+            "assets/work-29/2.webp",
+            "assets/work-29/3.webp",
+            "assets/work-29/4.webp",
+            "assets/work-29/5.webp",
+            "assets/work-29/6.webp"
+          ],
+          "cover": "assets/covers/29.webp"
+        },
+        {
+          "id": 30,
+          "title": "ჯვარი გაშლილი ბოლოებით",
+          "page": "work-30.html",
+          "photos": [
+            "assets/work-30/1.webp"
+          ],
+          "cover": "assets/covers/30.webp"
+        },
+        {
+          "id": 31,
+          "title": "ღვთისმშობელი ყრმით",
+          "page": "work-31.html",
+          "photos": [
+            "assets/work-31/1.webp",
+            "assets/work-31/2.webp"
+          ],
+          "cover": "assets/covers/31.webp"
+        },
+        {
+          "id": 32,
+          "title": "მაცხოვრის სახე რელიეფზე",
+          "page": "work-32.html",
+          "photos": [
+            "assets/work-32/1.webp"
+          ],
+          "cover": "assets/covers/32.webp"
+        }
+      ]
+    },
+    {
+      "id": "cat-5",
+      "title": "მემორიალური ქვა",
+      "works": [
+        {
+          "id": 33,
+          "title": "მემორიალური ქვა ჯვრითა და ვარდებით",
+          "page": "work-33.html",
+          "photos": [
+            "assets/work-33/1.webp",
+            "assets/work-33/2.webp"
+          ],
+          "cover": "assets/covers/33.webp"
+        },
+        {
+          "id": 34,
+          "title": "გულის ფორმის ყვავილოვანი ჩარჩო",
+          "page": "work-34.html",
+          "photos": [
+            "assets/work-34/1.webp"
+          ],
+          "cover": "assets/covers/34.webp"
+        },
+        {
+          "id": 35,
+          "title": "შავი ფილა ფოთლოვანი ტოტით",
+          "page": "work-35.html",
+          "photos": [
+            "assets/work-35/1.webp"
+          ],
+          "cover": "assets/covers/35.webp"
+        },
+        {
+          "id": 36,
+          "title": "ვარდის რელიეფი მოგრძო ფილაზე",
+          "page": "work-36.html",
+          "photos": [
+            "assets/work-36/1.webp",
+            "assets/work-36/2.webp",
+            "assets/work-36/3.webp",
+            "assets/work-36/4.webp"
+          ],
+          "cover": "assets/covers/36.webp"
+        },
+        {
+          "id": 37,
+          "title": "ფილა ქართული წარწერით",
+          "page": "work-37.html",
+          "photos": [
+            "assets/work-37/1.webp",
+            "assets/work-37/2.webp"
+          ],
+          "cover": "assets/covers/37.webp"
+        },
+        {
+          "id": 38,
+          "title": "ჰერალდიკური ფარი წარწერით",
+          "page": "work-38.html",
+          "photos": [
+            "assets/work-38/1.webp"
+          ],
+          "cover": "assets/covers/38.webp"
+        }
+      ]
+    },
+    {
+      "id": "cat-6",
+      "title": "ორნამენტები და არქიტექტურა",
+      "works": [
+        {
+          "id": 39,
+          "title": "ბუხრის პორტალი ყვავილოვანი გირლანდით",
+          "page": "work-39.html",
+          "photos": [
+            "assets/work-39/1.webp",
+            "assets/work-39/2.webp",
+            "assets/work-39/3.webp"
+          ],
+          "cover": "assets/covers/39.webp"
+        },
+        {
+          "id": 40,
+          "title": "ფრიზი მცენარეული ხვეულებით",
+          "page": "work-40.html",
+          "photos": [
+            "assets/work-40/1.webp",
+            "assets/work-40/2.webp"
+          ],
+          "cover": "assets/covers/40.webp"
+        },
+        {
+          "id": 41,
+          "title": "ოთხფურცლა როზეტი",
+          "page": "work-41.html",
+          "photos": [
+            "assets/work-41/1.webp"
+          ],
+          "cover": "assets/covers/41.webp"
+        },
+        {
+          "id": 42,
+          "title": "ფრიზი მარაოსებრი ორნამენტით",
+          "page": "work-42.html",
+          "photos": [
+            "assets/work-42/1.webp",
+            "assets/work-42/2.webp",
+            "assets/work-42/3.webp"
+          ],
+          "cover": "assets/covers/42.webp"
+        },
+        {
+          "id": 43,
+          "title": "ფრიზი გადაბმული რგოლებით",
+          "page": "work-43.html",
+          "photos": [
+            "assets/work-43/1.webp",
+            "assets/work-43/2.webp"
+          ],
+          "cover": "assets/covers/43.webp"
+        },
+        {
+          "id": 44,
+          "title": "ქვის ზოლი წნული ორნამენტით",
+          "page": "work-44.html",
+          "photos": [
+            "assets/work-44/1.webp"
+          ],
+          "cover": "assets/covers/44.webp"
+        },
+        {
+          "id": 45,
+          "title": "რელიეფური ზოლი მრგვალი მედალიონებით",
+          "page": "work-45.html",
+          "photos": [
+            "assets/work-45/1.webp"
+          ],
+          "cover": "assets/covers/45.webp"
+        },
+        {
+          "id": 46,
+          "title": "ორნამენტული ზოლი ფოთლების რიგით",
+          "page": "work-46.html",
+          "photos": [
+            "assets/work-46/1.webp"
+          ],
+          "cover": "assets/covers/46.webp"
+        },
+        {
+          "id": 47,
+          "title": "პანო განმეორებადი ჯვრებით",
+          "page": "work-47.html",
+          "photos": [
+            "assets/work-47/1.webp"
+          ],
+          "cover": "assets/covers/47.webp"
+        },
+        {
+          "id": 48,
+          "title": "პანო ჩიტისა და ვაზის მოტივით",
+          "page": "work-48.html",
+          "photos": [
+            "assets/work-48/1.webp"
+          ],
+          "cover": "assets/covers/48.webp"
+        },
+        {
+          "id": 49,
+          "title": "ჯვრის მედალიონი ტალღოვანი ორნამენტით",
+          "page": "work-49.html",
+          "photos": [
+            "assets/work-49/1.webp"
+          ],
+          "cover": "assets/covers/49.webp"
+        },
+        {
+          "id": 50,
+          "title": "კვადრატული როზეტი წვეტიანი ფოთლებით",
+          "page": "work-50.html",
+          "photos": [
+            "assets/work-50/1.webp"
+          ],
+          "cover": "assets/covers/50.webp"
+        },
+        {
+          "id": 51,
+          "title": "კვადრატული როზეტი ოთხი ხვეულით",
+          "page": "work-51.html",
+          "photos": [
+            "assets/work-51/1.webp"
+          ],
+          "cover": "assets/covers/51.webp"
+        },
+        {
+          "id": 52,
+          "title": "სამფოთოლა ორნამენტი",
+          "page": "work-52.html",
+          "photos": [
+            "assets/work-52/1.webp"
+          ],
+          "cover": "assets/covers/52.webp"
+        },
+        {
+          "id": 53,
+          "title": "აჟურული ორნამენტული პანო",
+          "page": "work-53.html",
+          "photos": [
+            "assets/work-53/1.webp"
+          ],
+          "cover": "assets/covers/53.webp"
+        },
+        {
+          "id": 54,
+          "title": "გერბის რელიეფი გვირგვინით",
+          "page": "work-54.html",
+          "photos": [
+            "assets/work-54/1.webp",
+            "assets/work-54/2.webp"
+          ],
+          "cover": "assets/covers/54.webp"
+        }
+      ]
+    },
+    {
+      "id": "cat-7",
+      "title": "საგნები და მცირე ფორმები",
+      "works": [
+        {
+          "id": 56,
+          "title": "ნავი ჯვრით",
+          "page": "work-56.html",
+          "photos": [
+            "assets/work-56/1.webp",
+            "assets/work-56/2.webp",
+            "assets/work-56/3.webp"
+          ],
+          "cover": "assets/covers/55.webp"
+        },
+        {
+          "id": 57,
+          "title": "ხის სკამი მომრგვალებული კიდეებით",
+          "page": "work-57.html",
+          "photos": [
+            "assets/work-57/1.webp",
+            "assets/work-57/2.webp"
+          ],
+          "cover": "assets/covers/56.webp"
+        },
+        {
+          "id": 58,
+          "title": "ხის ჩარჩო ლითონის ზოლებით",
+          "page": "work-58.html",
+          "photos": [
+            "assets/work-58/1.webp"
+          ],
+          "cover": "assets/covers/57.webp"
+        },
+        {
+          "id": 59,
+          "title": "ბოთლის სადგამი მრგვალი ძირით",
+          "page": "work-59.html",
+          "photos": [
+            "assets/work-59/1.webp"
+          ],
+          "cover": "assets/covers/58.webp"
+        },
+        {
+          "id": 60,
+          "title": "ბოთლის სადგამი ვაზის ფოთლის ძირით",
+          "page": "work-60.html",
+          "photos": [
+            "assets/work-60/1.webp"
+          ],
+          "cover": "assets/covers/59.webp"
+        },
+        {
+          "id": 61,
+          "title": "კონუსური ფორმა სამოსის რელიეფით",
+          "page": "work-61.html",
+          "photos": [
+            "assets/work-61/1.webp"
+          ],
+          "cover": "assets/covers/60.webp"
+        }
+      ]
+    },
+    {
+      "id": "cat-8",
+      "title": "სამუშაო მასალა",
+      "works": [
+        {
+          "id": 62,
+          "title": "ქერუბიმის ეკრანის ფოტო",
+          "page": "work-62.html",
+          "photos": [
+            "assets/work-62/1.webp"
+          ],
+          "cover": "assets/covers/61.webp"
+        },
+        {
+          "id": 63,
+          "title": "ხის კიბის დამზადების პროცესი",
+          "page": "work-63.html",
+          "photos": [
+            "assets/work-63/1.webp"
+          ],
+          "cover": "assets/covers/62.webp"
+        },
+        {
+          "id": 64,
+          "title": "სახელოსნოს თარო რამდენიმე ნამუშევრით",
+          "page": "work-64.html",
+          "photos": [
+            "assets/work-64/1.webp"
+          ],
+          "cover": "assets/covers/63.webp"
+        },
+        {
+          "id": 65,
+          "title": "ქვის დამუშავების ეტაპი — დასაზუსტებელი",
+          "page": "work-65.html",
+          "photos": [
+            "assets/work-65/1.webp"
+          ],
+          "cover": "assets/covers/64.webp"
+        }
+      ]
+    }
+  ]
+}
