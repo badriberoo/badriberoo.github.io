@@ -1,5 +1,5 @@
 {
-  "photoCount": 220,
+  "photoCount": 214,
   "categories": [
     {
       "id": "cat-1",
@@ -524,17 +524,6 @@
       "title": "ორნამენტები და არქიტექტურა",
       "works": [
         {
-          "id": 39,
-          "title": "ბუხრის პორტალი ყვავილოვანი გირლანდით",
-          "page": "work-39.html",
-          "photos": [
-            "assets/work-39/1.webp",
-            "assets/work-39/2.webp",
-            "assets/work-39/3.webp"
-          ],
-          "cover": "assets/covers/39.webp"
-        },
-        {
           "id": 40,
           "title": "ფრიზი მცენარეული ხვეულებით",
           "page": "work-40.html",
@@ -744,24 +733,6 @@
       "title": "სამუშაო მასალა",
       "works": [
         {
-          "id": 62,
-          "title": "ქერუბიმის ეკრანის ფოტო",
-          "page": "work-62.html",
-          "photos": [
-            "assets/work-62/1.webp"
-          ],
-          "cover": "assets/covers/61.webp"
-        },
-        {
-          "id": 63,
-          "title": "ხის კიბის დამზადების პროცესი",
-          "page": "work-63.html",
-          "photos": [
-            "assets/work-63/1.webp"
-          ],
-          "cover": "assets/covers/62.webp"
-        },
-        {
           "id": 64,
           "title": "სახელოსნოს თარო რამდენიმე ნამუშევრით",
           "page": "work-64.html",
@@ -769,15 +740,6 @@
             "assets/work-64/1.webp"
           ],
           "cover": "assets/covers/63.webp"
-        },
-        {
-          "id": 65,
-          "title": "ქვის დამუშავების ეტაპი — დასაზუსტებელი",
-          "page": "work-65.html",
-          "photos": [
-            "assets/work-65/1.webp"
-          ],
-          "cover": "assets/covers/64.webp"
         }
       ]
     }
