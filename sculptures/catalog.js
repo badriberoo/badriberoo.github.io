@@ -14,6 +14,31 @@
     }
   }
 
+  const toggle = select('.menu-toggle');
+  if (toggle) {
+    const menu = select('#site-nav');
+    const hide = () => toggle.setAttribute('aria-expanded','false');
+    toggle.hidden = false;
+    toggle.onclick = () => {
+      const opening = toggle.getAttribute('aria-expanded') === 'false';
+      toggle.setAttribute('aria-expanded', String(opening));
+      if (opening) menu.querySelector('a').focus({preventScroll:true});
+    };
+    menu.onclick = hide;
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        hide();
+        toggle.focus();
+      }
+    });
+    const outside = e => {
+      if (!menu.contains(e.target) && !toggle.contains(e.target)) hide();
+    };
+    document.addEventListener('click',outside);
+    document.addEventListener('focusin', outside);
+    matchMedia('(max-width:960px)').addEventListener('change', hide);
+  }
+
   if (search) {
     const picker = select('.filter');
     const trigger = select('.category-trigger');
@@ -121,10 +146,6 @@
       filter();
       search.focus();
     };
-    select('.find').onclick = () => {
-      search.focus({preventScroll:true});
-      select('#categories').scrollIntoView();
-    };
     filter();
 
     const featured = [15, 6, 18, 14].map(id => select('#work-' + id)).filter(Boolean);
@@ -133,11 +154,12 @@
     const switchWork = delta => {
       current = (current + delta + featured.length) % featured.length;
       const card = featured[current];
-      const img = feature.querySelector('img');
+      const img = new Image();
+      feature.querySelector('img').replaceWith(img);
       img.alt = card.querySelector('strong').textContent;
       img.src = 'assets/' + card.id + '/1.webp';
       feature.href = card.href;
-      select('.position').textContent = (current + 1) + ' / ' + featured.length;
+      select('.position').textContent = String(current+1).padStart(2,'0') + ' / ' + String(featured.length).padStart(2,'0');
       if (!reduced.matches) img.animate([{opacity:.45}, {opacity:1}], {duration:320});
     };
     select('.slider .prev').onclick = () => switchWork(-1);
@@ -152,6 +174,10 @@
     <div class="viewer-head">
       <h2 id="work-title"></h2>
       <span class="count" aria-live="polite"></span>
+      <button class="copy" aria-label="ნამუშევრის ბმულის კოპირება" title="ნამუშევრის ბმულის კოპირება">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M10 13.5a4.7 4.7 0 0 0 6.8 0l3.5-3.5a4.7 4.7 0 0 0-6.7-6.7l-2.1 2.1M14 10.5a4.7 4.7 0 0 0-6.8 0L3.7 14a4.7 4.7 0 0 0 6.7 6.7l2.1-2.1"/></svg>
+      </button>
+      <span class="copy-status" role="status"></span>
       <button autofocus class="icon close" aria-label="დახურვა"></button>
     </div>
     <div class="stage">
@@ -172,7 +198,25 @@
   let photos = [];
   let index = 0;
   let opener;
+  const status = viewer.querySelector('.copy-status');
+  let notice;
+  viewer.querySelector('.copy').onclick = async () => {
+    const target = opener.href || location.href;
+    const url = new URL(target);
+    url.hash = '';
+    url.search = '';
+    clearTimeout(notice);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      if (!viewer.open || target !== (opener.href || location.href)) return;
+      status.textContent = 'ბმული დაკოპირდა';
+      notice = setTimeout(() => status.textContent = '',2200);
+    } catch {
+      status.textContent = url.href;
+    }
+  };
   const expand = active => {
+    status.textContent = '';
     viewer.classList.toggle('expanded', active);
     photo.setAttribute('aria-label', active ? 'ფოტოს შემცირება' : 'ფოტოს გადიდება');
     close.setAttribute('aria-label', active ? 'გალერეაში დაბრუნება' : 'დახურვა');
@@ -293,6 +337,20 @@
       expand(!viewer.classList.contains('expanded'));
     }
   });
+  if (select('.standalone') && !select('.site-head')) {
+    // Fallback for newly generated catalog pages.
+    const bar = select('.bar');
+    const brand = document.createElement('a');
+    brand.className = 'brand';
+    brand.href = './';
+    brand.innerHTML = '<img src="taberi.svg" width="253" height="79" alt="TABERI Sculpture Atelier">';
+    const order = document.createElement('a');
+    order.className = 'pill';
+    order.href = './#order';
+    order.textContent = 'შეკვეთა';
+    bar.prepend(brand);
+    bar.append(order);
+  }
   const standalone = [...document.querySelectorAll('.photo-zoom')];
   standalone.forEach((button, i) => {
     button.onclick = () => openWork(button, select('.bar h2').textContent,
