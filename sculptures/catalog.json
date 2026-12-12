@@ -1,5 +1,5 @@
 {
-  "photoCount": 209,
+  "photoCount": 197,
   "categories": [
     {
       "id": "cat-1",
@@ -12,8 +12,7 @@
           "photos": [
             "assets/work-1/1.webp",
             "assets/work-1/2.webp",
-            "assets/work-1/3.webp",
-            "assets/work-1/4.webp"
+            "assets/work-1/3.webp"
           ],
           "cover": "assets/covers/1.webp"
         },
@@ -95,9 +94,7 @@
             "assets/work-7/3.webp",
             "assets/work-7/4.webp",
             "assets/work-7/5.webp",
-            "assets/work-7/6.webp",
-            "assets/work-7/7.webp",
-            "assets/work-7/8.webp"
+            "assets/work-7/6.webp"
           ],
           "cover": "assets/covers/7.webp"
         },
@@ -119,8 +116,7 @@
           "photos": [
             "assets/work-9/1.webp",
             "assets/work-9/2.webp",
-            "assets/work-9/3.webp",
-            "assets/work-9/4.webp"
+            "assets/work-9/3.webp"
           ],
           "cover": "assets/covers/9.webp"
         },
@@ -174,8 +170,7 @@
             "assets/work-13/6.webp",
             "assets/work-13/7.webp",
             "assets/work-13/8.webp",
-            "assets/work-13/9.webp",
-            "assets/work-13/10.webp"
+            "assets/work-13/9.webp"
           ],
           "cover": "assets/covers/13.webp"
         },
@@ -197,8 +192,7 @@
             "assets/work-14/11.webp",
             "assets/work-14/12.webp",
             "assets/work-14/13.webp",
-            "assets/work-14/14.webp",
-            "assets/work-14/15.webp"
+            "assets/work-14/14.webp"
           ],
           "cover": "assets/covers/14.webp"
         },
@@ -219,8 +213,7 @@
             "assets/work-15/10.webp",
             "assets/work-15/11.webp",
             "assets/work-15/12.webp",
-            "assets/work-15/13.webp",
-            "assets/work-15/14.webp"
+            "assets/work-15/13.webp"
           ],
           "cover": "assets/covers/15.webp"
         },
@@ -270,9 +263,7 @@
             "assets/work-18/10.webp",
             "assets/work-18/11.webp",
             "assets/work-18/12.webp",
-            "assets/work-18/13.webp",
-            "assets/work-18/14.webp",
-            "assets/work-18/15.webp"
+            "assets/work-18/13.webp"
           ],
           "cover": "assets/covers/18.webp"
         },
@@ -394,9 +385,7 @@
           "page": "work-27.html",
           "photos": [
             "assets/work-27/1.webp",
-            "assets/work-27/2.webp",
-            "assets/work-27/3.webp",
-            "assets/work-27/4.webp"
+            "assets/work-27/2.webp"
           ],
           "cover": "assets/covers/27.webp"
         },
@@ -629,8 +618,7 @@
           "title": "გერბის რელიეფი გვირგვინით",
           "page": "work-54.html",
           "photos": [
-            "assets/work-54/1.webp",
-            "assets/work-54/2.webp"
+            "assets/work-54/1.webp"
           ],
           "cover": "assets/covers/54.webp"
         }

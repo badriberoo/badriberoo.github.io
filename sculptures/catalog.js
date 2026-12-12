@@ -194,7 +194,7 @@
       const size = parseInt(card.querySelector('small').textContent, 10);
       if (!size) return;
       event.preventDefault();
-      const sources = Array.from({length:size}, (_, i) => 'assets/' + card.id + '/' + (i + 1) + '.webp');
+      const sources = Array.from({length:size}, (_, i) => 'assets/' + card.id + '/' + (i + 1) + '.webp?v=4');
       openWork(link, card.querySelector('strong').textContent, sources);
     });
   }
