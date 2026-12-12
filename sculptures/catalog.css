@@ -23,7 +23,8 @@
 
 * {box-sizing:border-box}
 body,h1,h2,h3,p,figure {margin:0}
-h1,h2,h3,.caption strong {text-transform:uppercase}
+/* Georgian headings use explicit Mtavruli characters. CSS uppercase can map them back to Mkhedruli. */
+h1,h2,h3,.caption strong {text-transform:none}
 h2,h3,.caption strong {min-width:0;overflow-wrap:anywhere}
 .stats,.caption small,figcaption,.viewer .count {text-transform:lowercase}
 a {color:inherit;text-decoration:none}
