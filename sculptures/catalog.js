@@ -1,129 +1,201 @@
 (() => {
   'use strict';
-  const search = document.querySelector('#catalog-search');
-  const category = document.querySelector('#catalog-category');
-  const results = document.querySelector('#catalog-results');
-  const sections = [...document.querySelectorAll('.category')];
-  const normalize = value => value.normalize('NFC').toLocaleLowerCase('ka').trim();
-  if (search && category && results) {
+  const select = selector => document.querySelector(selector);
+  const cards = [...document.querySelectorAll('a.card')];
+  const search = select('#catalog-search');
+  const category = select('#catalog-category');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const normalize = text => text.normalize('NFC').toLocaleLowerCase('ka').trim();
+
+  if (search) {
+    const groups = [...document.querySelectorAll('.category')].map(section => ({
+      section,
+      works: [...section.querySelectorAll('.card')].map(card => ({
+        card,
+        text: normalize(card.querySelector('strong').textContent + ' ' + section.querySelector('h3').textContent)
+      }))
+    }));
     const filter = () => {
-      const query = normalize(search.value);
       let total = 0;
-      for (const section of sections) {
+      const terms = normalize(search.value).split(/\s+/);
+      for (const {section, works} of groups) {
         const allowed = !category.value || category.value === section.id;
         let count = 0;
-        for (const card of section.querySelectorAll('.card')) {
-          const haystack = normalize(`${card.querySelector('strong').textContent} ${section.querySelector('h3').textContent}`);
-          const show = allowed && query.split(/\s+/).every(term => haystack.includes(term));
-          card.hidden = !show;
-          if (show) count++;
+        for (const {card, text} of works) {
+          card.hidden = !allowed || !terms.every(term => text.includes(term));
+          if (!card.hidden) count++;
         }
         section.hidden = !count;
         total += count;
       }
-      results.textContent = total ? `${total} ნამუშევარი` : 'ნამუშევარი ვერ მოიძებნა';
+      select('#catalog-results').textContent = total;
+      select('.empty').hidden = total > 0;
     };
     search.addEventListener('input', filter);
     category.addEventListener('change', filter);
-    document.querySelector('#catalog-reset').addEventListener('click', () => { search.value = ''; category.value = ''; filter(); search.focus(); });
-    for (const link of document.querySelectorAll('.catnav a')) link.addEventListener('click', () => { search.value = ''; category.value = ''; filter(); });
+    select('#catalog-reset').onclick = () => {
+      search.value = category.value = '';
+      filter();
+      search.focus();
+    };
+    select('.find').onclick = () => {
+      search.focus({preventScroll:true});
+      select('#categories').scrollIntoView();
+    };
     filter();
+
+    const featured = [15, 6, 18, 14].map(id => select('#work-' + id)).filter(Boolean);
+    const feature = select('.feature');
+    let current = 0;
+    const switchWork = delta => {
+      current = (current + delta + featured.length) % featured.length;
+      const card = featured[current];
+      const img = feature.querySelector('img');
+      img.alt = card.querySelector('strong').textContent;
+      img.src = 'assets/' + card.id + '/1.webp';
+      feature.href = card.href;
+      select('.position').textContent = (current + 1) + ' / ' + featured.length;
+      if (!reduced.matches) img.animate([{opacity:.45}, {opacity:1}], {duration:320});
+    };
+    select('.slider .prev').onclick = () => switchWork(-1);
+    select('.slider .next').onclick = () => switchWork(1);
   }
-  const buttons = [...document.querySelectorAll('.photo-zoom')];
-  if (!buttons.length || !('HTMLDialogElement' in window)) return;
-  const dialog = document.createElement('dialog');
-  dialog.className = 'lightbox';
-  dialog.setAttribute('aria-label', 'ფოტოგალერეა');
-  dialog.innerHTML = '<button type="button" class="lightbox-close" aria-label="დახურვა">×</button><button type="button" class="lightbox-prev" aria-label="წინა ფოტო">‹</button><img alt=""><button type="button" class="lightbox-next" aria-label="შემდეგი ფოტო">›</button><p aria-live="polite"></p>';
-  document.body.append(dialog);
-  let current = 0;
-  const render = () => {
-    const source = buttons[current].querySelector('img');
-    const image = dialog.querySelector('img');
-    image.src = source.src;
-    image.alt = source.alt;
-    dialog.querySelector('p').textContent = `${current + 1} / ${buttons.length}`;
+
+  if (!window.HTMLDialogElement) return;
+  const viewer = document.createElement('dialog');
+  viewer.className = 'viewer';
+  viewer.setAttribute('aria-labelledby', 'work-title');
+  viewer.innerHTML = `
+    <div class="viewer-head">
+      <h2 id="work-title"></h2>
+      <span class="count" aria-live="polite"></span>
+      <button autofocus class="icon close" aria-label="დახურვა"></button>
+    </div>
+    <div class="stage">
+      <button class="icon prev" aria-label="წინა ფოტო"><span class="arrow left"></span></button>
+      <img class="large" tabindex="0" role="button" aria-label="ფოტოს გადიდება" alt="">
+      <button class="icon next" aria-label="შემდეგი ფოტო"><span class="arrow"></span></button>
+    </div>
+    <div class="thumbs" role="group" aria-label="ფოტოები"></div>`;
+  document.body.append(viewer);
+  const stage = viewer.querySelector('.stage');
+  const photo = viewer.querySelector('.large');
+  const thumbs = viewer.querySelector('.thumbs');
+  const close = viewer.querySelector('.close');
+  const prev = viewer.querySelector('.prev');
+  const next = viewer.querySelector('.next');
+  const count = viewer.querySelector('.count');
+  const title = viewer.querySelector('h2');
+  let photos = [];
+  let index = 0;
+  let opener;
+  const expand = active => {
+    viewer.classList.toggle('expanded', active);
+    photo.setAttribute('aria-label', active ? 'ფოტოს შემცირება' : 'ფოტოს გადიდება');
+    close.setAttribute('aria-label', active ? 'გალერეაში დაბრუნება' : 'დახურვა');
   };
-  const move = delta => { current = (current + delta + buttons.length) % buttons.length; render(); };
-  buttons.forEach((button, i) => button.addEventListener('click', () => { current = i; render(); dialog.showModal(); }));
-  dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
-  dialog.querySelector('.lightbox-prev').addEventListener('click', () => move(-1));
-  dialog.querySelector('.lightbox-next').addEventListener('click', () => move(1));
-  dialog.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); move(1); } });
-  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => buttons[current].focus());
-  if (buttons.length === 1) { dialog.querySelector('.lightbox-prev').hidden = true; dialog.querySelector('.lightbox-next').hidden = true; }
-})();
-
-
-(() => {
-  const cards = document.querySelectorAll('a.card');
-  if (!cards.length || !window.HTMLDialogElement) return;
-  const gallery = document.createElement('dialog');
-  gallery.className = 'work-gallery';
-  gallery.setAttribute('aria-labelledby', 'work-title');
-  gallery.innerHTML = '<header><h2 id="work-title"></h2><button type="button" aria-label="დახურვა" autofocus>×</button></header><div class="work-photos"></div>';
-  const zoom = document.createElement('dialog');
-  zoom.className = 'work-zoom';
-  zoom.setAttribute('aria-label', 'გადიდებული ფოტო');
-  zoom.innerHTML = '<img alt=""><button type="button" aria-label="ფოტოებზე დაბრუნება" autofocus>×</button>';
-  document.body.append(gallery, zoom);
-  for (const dialog of [gallery, zoom]) {
-    dialog.querySelector('button').onclick = () => dialog.close();
-    dialog.addEventListener('click', event => {
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-    });
-  }
-  const grid = gallery.querySelector('.work-photos');
-  let catalog;
-  function getCatalog() {
-    if (!catalog) catalog = fetch('catalog.json').then(response => {
-      if (!response.ok) throw Error();
-      return response.json();
-    }).then(data => new Map(data.categories.flatMap(group => group.works.map(work => ['work-' + work.id, work])))).catch(error => {
-      catalog = null;
-      throw error;
-    });
-    return catalog;
-  }
-  let request = 0;
-  cards.forEach(card => card.addEventListener('click', async event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
-    event.preventDefault();
-    const current = ++request;
-    gallery.querySelector('h2').textContent = card.querySelector('strong').textContent;
-    gallery.style.setProperty('--frame-radius', getComputedStyle(card).borderRadius);
-    gallery.style.setProperty('--image-radius', getComputedStyle(card.querySelector('img')).borderRadius);
-    grid.textContent = 'იტვირთება…';
-    gallery.showModal();
-    try {
-      const works = await getCatalog();
-      if (current !== request || !gallery.open) return;
-      const work = works.get(card.id);
-      const tiles = work.photos.map((src, index) => {
-        const tile = document.createElement('button');
-        tile.type = 'button';
-        const img = new Image();
-        img.alt = work.title + ' · ' + (index + 1);
-        img.src = src;
-        tile.append(img);
-        tile.onclick = () => {
-          const full = zoom.querySelector('img');
-          full.src = img.src;
-          full.alt = img.alt;
-          zoom.style.setProperty('--image-radius', getComputedStyle(img).borderRadius);
-          zoom.showModal();
-        };
-        return tile;
-      });
-      grid.replaceChildren(...tiles);
-    } catch {
-      const fallback = document.createElement('a');
-      fallback.href = card.href;
-      fallback.textContent = 'ფოტოების ცალკე გვერდზე ნახვა';
-      grid.replaceChildren(fallback);
+  const show = number => {
+    index = (number + photos.length) % photos.length;
+    photo.src = photos[index];
+    photo.alt = title.textContent + ' · ' + (index + 1);
+    count.textContent = (index + 1) + ' / ' + photos.length;
+    if (!reduced.matches) photo.animate([{opacity:.5}, {opacity:1}], {duration:180});
+    for (const [i, button] of [...thumbs.children].entries()) {
+      button.setAttribute('aria-current', String(i === index));
     }
-  }));
+    const item = thumbs.children[index];
+    if (item) thumbs.scrollLeft = item.offsetLeft - thumbs.offsetLeft - (thumbs.clientWidth - item.offsetWidth) / 2;
+  };
+  const openWork = (trigger, name, sources, start = 0) => {
+    opener = trigger;
+    title.textContent = name;
+    photos = sources;
+    const single = photos.length === 1;
+    prev.hidden = next.hidden = thumbs.hidden = count.hidden = single;
+    thumbs.replaceChildren();
+    if (!single) photos.forEach((url, i) => {
+      const button = document.createElement('button');
+      const thumbnail = new Image();
+      button.setAttribute('aria-label', 'ფოტო ' + (i + 1));
+      thumbnail.alt = '';
+      thumbnail.loading = 'lazy';
+      thumbnail.src = url;
+      button.append(thumbnail);
+      button.onclick = () => show(i);
+      thumbs.append(button);
+    });
+    expand(false);
+    viewer.showModal();
+    show(start);
+    history.pushState({...history.state, sculptureViewer:true}, '', location.href);
+  };
+  const dismiss = () => {
+    if (viewer.classList.contains('expanded')) {
+      expand(false);
+      photo.focus({preventScroll:true});
+    } else if (history.state?.sculptureViewer) {
+      history.back();
+    } else viewer.close();
+  };
+  window.addEventListener('popstate', () => {
+    if (viewer.open) viewer.close();
+  });
+  viewer.onclose = () => opener?.focus({preventScroll:true});
+  viewer.oncancel = event => {
+    event.preventDefault();
+    dismiss();
+  };
+  close.onclick = dismiss;
+  viewer.onclick = event => {
+    if ([viewer, stage, thumbs].includes(event.target)) dismiss();
+  };
+  prev.onclick = () => show(index - 1);
+  next.onclick = () => show(index + 1);
+  viewer.onkeydown = event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
+    if (event.target === photo && ['Enter', ' '].includes(event.key)) {
+      event.preventDefault();
+      photo.click();
+    }
+  };
+  let touch;
+  let lastSwipe = -Infinity;
+  stage.addEventListener('touchstart', event => {
+    touch = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  stage.addEventListener('touchend', event => {
+    if (!touch || photos.length < 2) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - touch.clientX;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.4 * Math.abs(end.clientY - touch.clientY)) {
+      show(index + (dx < 0 ? 1 : -1));
+      lastSwipe = performance.now();
+    }
+    touch = null;
+  }, {passive:true});
+  photo.onclick = () => {
+    if (performance.now() - lastSwipe > 350) expand(!viewer.classList.contains('expanded'));
+  };
+  const standalone = [...document.querySelectorAll('.photo-zoom')];
+  standalone.forEach((button, i) => {
+    button.onclick = () => openWork(button, select('.bar h2').textContent,
+      standalone.map(item => item.querySelector('img').src), i);
+  });
+  // The static cards and sync script share the same numbered photo paths.
+  for (const link of document.querySelectorAll('a.card, a.feature')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const card = link.id ? link : cards.find(item => item.href === link.href);
+      if (!card) return;
+      const size = parseInt(card.querySelector('small').textContent, 10);
+      if (!size) return;
+      event.preventDefault();
+      const sources = Array.from({length:size}, (_, i) => 'assets/' + card.id + '/' + (i + 1) + '.webp');
+      openWork(link, card.querySelector('strong').textContent, sources);
+    });
+  }
 })();
