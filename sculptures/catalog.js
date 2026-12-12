@@ -8,6 +8,78 @@
   const normalize = text => text.normalize('NFC').toLocaleLowerCase('ka').trim();
 
   if (search) {
+    const picker = select('.filter');
+    const trigger = select('.category-trigger');
+    const menu = select('#category-menu');
+    const options = [...category.options].map((option, i) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.setAttribute('role', 'option');
+      item.tabIndex = -1;
+      item.textContent = option.textContent;
+      item.onclick = () => {
+        category.selectedIndex = i;
+        closeMenu(true);
+        filter();
+      };
+      menu.append(item);
+      return item;
+    });
+    category.hidden = true;
+    trigger.hidden = false;
+
+    function closeMenu(restoreFocus = false) {
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) trigger.focus({preventScroll:true});
+    }
+    function positionMenu() {
+      if (menu.hidden) return;
+      const rect = picker.getBoundingClientRect();
+      const below = window.innerHeight - rect.bottom - 18;
+      const above = rect.top - 18;
+      const upwards = below < menu.scrollHeight && above > below;
+      menu.classList.toggle('above', upwards);
+      menu.style.maxHeight = Math.max(100, upwards ? above : below) + 'px';
+    }
+    function openMenu() {
+      menu.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      positionMenu();
+      const selected = options[category.selectedIndex];
+      selected.focus({preventScroll:true});
+      menu.scrollTop = selected.offsetTop - (menu.clientHeight - selected.offsetHeight) / 2;
+    }
+    trigger.onclick = () => menu.hidden ? openMenu() : closeMenu();
+    trigger.onkeydown = event => {
+      if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
+        event.preventDefault();
+        openMenu();
+      }
+    };
+    menu.onkeydown = event => {
+      const current = options.indexOf(event.target);
+      const last = options.length - 1;
+      const target = {ArrowDown:current === last ? 0 : current + 1,
+        ArrowUp:current === 0 ? last : current - 1, Home:0, End:last}[event.key];
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMenu(true);
+      } else if (Number.isInteger(target)) {
+        event.preventDefault();
+        options[target].focus({preventScroll:true});
+        options[target].scrollIntoView({block:'nearest', behavior:'instant'});
+      }
+    };
+    document.addEventListener('pointerdown', event => {
+      if (!picker.contains(event.target)) closeMenu();
+    });
+    picker.addEventListener('focusout', event => {
+      if (event.relatedTarget && !picker.contains(event.relatedTarget)) closeMenu();
+    });
+    window.addEventListener('resize', positionMenu);
+    window.addEventListener('scroll', positionMenu, {passive:true});
+
     const groups = [...document.querySelectorAll('.category')].map(section => ({
       section,
       works: [...section.querySelectorAll('.card')].map(card => ({
@@ -16,6 +88,10 @@
       }))
     }));
     const filter = () => {
+      const label = category.selectedOptions[0].textContent;
+      trigger.querySelector('span').textContent = label;
+      trigger.setAttribute('aria-label', 'კატეგორია, ' + label);
+      options.forEach((button, i) => button.setAttribute('aria-selected', String(i === category.selectedIndex)));
       let total = 0;
       const terms = normalize(search.value).split(/\s+/);
       for (const {section, works} of groups) {
@@ -79,7 +155,7 @@
     <div class="thumbs" role="group" aria-label="ფოტოები"></div>`;
   document.body.append(viewer);
   const stage = viewer.querySelector('.stage');
-  const photo = viewer.querySelector('.large');
+  let photo = viewer.querySelector('.large');
   const thumbs = viewer.querySelector('.thumbs');
   const close = viewer.querySelector('.close');
   const prev = viewer.querySelector('.prev');
@@ -96,10 +172,31 @@
   };
   const show = number => {
     index = (number + photos.length) % photos.length;
-    photo.src = photos[index];
-    photo.alt = title.textContent + ' · ' + (index + 1);
+    // A fresh image cannot paint the previous request while the next file loads.
+    const image = new Image();
+    image.className = 'large';
+    image.tabIndex = 0;
+    image.setAttribute('role', 'button');
+    image.setAttribute('aria-label', photo.getAttribute('aria-label'));
+    image.alt = title.textContent + ' · ' + (index + 1);
+    image.fetchPriority = 'high';
+    image.onload = () => {
+      if (image !== photo) return;
+      stage.removeAttribute('aria-busy');
+      if (!reduced.matches) image.animate([{opacity:0}, {opacity:1}], {duration:160});
+    };
+    image.onerror = () => {
+      if (image !== photo) return;
+      stage.removeAttribute('aria-busy');
+      image.alt = 'ფოტო ვერ ჩაიტვირთა';
+    };
+    const focused = document.activeElement === photo;
+    stage.setAttribute('aria-busy', 'true');
+    photo.replaceWith(image);
+    photo = image;
+    image.src = photos[index];
+    if (focused) image.focus({preventScroll:true});
     count.textContent = (index + 1) + ' / ' + photos.length;
-    if (!reduced.matches) photo.animate([{opacity:.5}, {opacity:1}], {duration:180});
     for (const [i, button] of [...thumbs.children].entries()) {
       button.setAttribute('aria-current', String(i === index));
     }
@@ -108,6 +205,8 @@
   };
   const openWork = (trigger, name, sources, start = 0) => {
     opener = trigger;
+    lastSwipe = -Infinity;
+    touch = null;
     title.textContent = name;
     photos = sources;
     const single = photos.length === 1;
@@ -140,7 +239,13 @@
   window.addEventListener('popstate', () => {
     if (viewer.open) viewer.close();
   });
-  viewer.onclose = () => opener?.focus({preventScroll:true});
+  viewer.onclose = () => {
+    if (viewer.open) return;
+    photo.removeAttribute('src');
+    photo.alt = '';
+    thumbs.replaceChildren();
+    opener?.focus({preventScroll:true});
+  };
   viewer.oncancel = event => {
     event.preventDefault();
     dismiss();
@@ -176,9 +281,11 @@
     }
     touch = null;
   }, {passive:true});
-  photo.onclick = () => {
-    if (performance.now() - lastSwipe > 350) expand(!viewer.classList.contains('expanded'));
-  };
+  stage.addEventListener('click', event => {
+    if (event.target === photo && performance.now() - lastSwipe > 350) {
+      expand(!viewer.classList.contains('expanded'));
+    }
+  });
   const standalone = [...document.querySelectorAll('.photo-zoom')];
   standalone.forEach((button, i) => {
     button.onclick = () => openWork(button, select('.bar h2').textContent,
