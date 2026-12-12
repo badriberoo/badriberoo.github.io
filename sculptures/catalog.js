@@ -5,7 +5,14 @@
   const search = select('#catalog-search');
   const category = select('#catalog-category');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const normalize = text => text.normalize('NFC').toLocaleLowerCase('ka').trim();
+  const normalize = text => text.normalize('NFC').toLowerCase().trim();
+
+  // Browsers may skip Georgian case conversion in CSS. Keep generated pages consistent too.
+  for (const heading of document.querySelectorAll('h1, h2, h3, .caption strong')) {
+    for (const node of heading.childNodes) {
+      if (node.nodeType === Node.TEXT_NODE) node.data = node.data.toUpperCase();
+    }
+  }
 
   if (search) {
     const picker = select('.filter');
@@ -207,7 +214,7 @@
     opener = trigger;
     lastSwipe = -Infinity;
     touch = null;
-    title.textContent = name;
+    title.textContent = name.toUpperCase();
     photos = sources;
     const single = photos.length === 1;
     prev.hidden = next.hidden = thumbs.hidden = count.hidden = single;
