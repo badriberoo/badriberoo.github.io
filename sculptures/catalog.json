@@ -1,5 +1,5 @@
 {
-  "photoCount": 214,
+  "photoCount": 209,
   "categories": [
     {
       "id": "cat-1",
@@ -543,17 +543,6 @@
           "cover": "assets/covers/41.webp"
         },
         {
-          "id": 42,
-          "title": "ფრიზი მარაოსებრი ორნამენტით",
-          "page": "work-42.html",
-          "photos": [
-            "assets/work-42/1.webp",
-            "assets/work-42/2.webp",
-            "assets/work-42/3.webp"
-          ],
-          "cover": "assets/covers/42.webp"
-        },
-        {
           "id": 43,
           "title": "ფრიზი გადაბმული რგოლებით",
           "page": "work-43.html",
@@ -580,24 +569,6 @@
             "assets/work-45/1.webp"
           ],
           "cover": "assets/covers/45.webp"
-        },
-        {
-          "id": 46,
-          "title": "ორნამენტული ზოლი ფოთლების რიგით",
-          "page": "work-46.html",
-          "photos": [
-            "assets/work-46/1.webp"
-          ],
-          "cover": "assets/covers/46.webp"
-        },
-        {
-          "id": 47,
-          "title": "პანო განმეორებადი ჯვრებით",
-          "page": "work-47.html",
-          "photos": [
-            "assets/work-47/1.webp"
-          ],
-          "cover": "assets/covers/47.webp"
         },
         {
           "id": 48,
