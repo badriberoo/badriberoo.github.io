@@ -14,6 +14,8 @@
     }
   }
 
+  const nav = select('#site-nav');
+  if (nav && !nav.querySelector('a[href="shop.html"]')) nav.firstElementChild.insertAdjacentHTML('afterend','<a href="shop.html">მაღაზია</a>');
   const toggle = select('.menu-toggle');
   if (toggle) {
     const menu = select('#site-nav');
