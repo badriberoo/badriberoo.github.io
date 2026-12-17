@@ -358,3 +358,11 @@ footer {background:var(--deep);color:var(--paper)}
   .stage:has(.prev:not([hidden])) {padding-bottom:0}
   .stage .prev,.stage .next {top:50%;transform:translateY(-50%);bottom:auto}
 }
+
+.sale-info {grid-column:1/-1;display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;line-height:1.55;font-size:clamp(14px,1.2vw,18px);padding:8px}
+.sale-info span {flex:1 1 320px}
+.sale-info b {font-size:1.3em;white-space:nowrap}
+.sale-info a {text-decoration:underline;text-underline-offset:4px}
+.viewer.expanded .sale-info {display:none}
+.card[data-photo] .open {display:block;font-size:18px;font-weight:600;white-space:nowrap;transform:none;width:auto}
+@media(max-width:650px){.sale-info span {order:3;flex-basis:100%}.sale-info{justify-content:space-between;gap:6px}}

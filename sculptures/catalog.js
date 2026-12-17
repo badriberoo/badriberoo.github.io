@@ -116,7 +116,7 @@
       section,
       works: [...section.querySelectorAll('.card')].map(card => ({
         card,
-        text: normalize(card.querySelector('strong').textContent + ' ' + section.querySelector('h3').textContent)
+        text: normalize(card.querySelector('.caption').textContent + ' ' + section.querySelector('h3').textContent)
       }))
     }));
     const filter = () => {
@@ -157,7 +157,7 @@
       const img = new Image();
       feature.querySelector('img').replaceWith(img);
       img.alt = card.querySelector('strong').textContent;
-      img.src = 'assets/' + card.id + '/1.webp';
+      img.src = card.dataset.photo || 'assets/' + card.id + '/1.webp';
       feature.href = card.href;
       select('.position').textContent = String(current+1).padStart(2,'0') + ' / ' + String(featured.length).padStart(2,'0');
       if (!reduced.matches) img.animate([{opacity:.45}, {opacity:1}], {duration:320});
@@ -254,7 +254,10 @@
     const item = thumbs.children[index];
     if (item) thumbs.scrollLeft = item.offsetLeft - thumbs.offsetLeft - (thumbs.clientWidth - item.offsetWidth) / 2;
   };
-  const openWork = (trigger, name, sources, start = 0) => {
+  const openWork = (trigger, name, sources, start = 0, id = '') => {
+    viewer.querySelector('.sale-info')?.remove();
+    const sale = document.getElementById('sale-' + id)?.content.firstElementChild || document.querySelector('.standalone .sale-info');
+    if (sale) viewer.append(sale.cloneNode(true));
     opener = trigger;
     lastSwipe = -Infinity;
     touch = null;
@@ -366,8 +369,8 @@
       const size = parseInt(card.querySelector('small').textContent, 10);
       if (!size) return;
       event.preventDefault();
-      const sources = Array.from({length:size}, (_, i) => 'assets/' + card.id + '/' + (i + 1) + '.webp?v=4');
-      openWork(link, card.querySelector('strong').textContent, sources);
+      const sources = card.dataset.photo ? [card.dataset.photo] : Array.from({length:size}, (_, i) => 'assets/' + card.id + '/' + (i + 1) + '.webp?v=4');
+      openWork(link, card.querySelector('strong').textContent, sources, 0, card.id);
     });
   }
 })();
